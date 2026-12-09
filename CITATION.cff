@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use proof-compiler or its measurements, please cite it as below."
+type: software
+title: "proof-compiler: an optimizing compiler for checkable proofs of finite combinatorial claims"
+version: 1.0.0
+date-released: 2026-12-10
+# TODO(release-day): once Zenodo has minted it, add "doi: 10.5281/zenodo.NNNNNNNN".
+license: MIT
+repository-code: "https://github.com/metavert-io/proof-compiler"
+authors:
+  - family-names: Radoff
+    given-names: Jon
+    affiliation: "Metavert LLC"
+abstract: >-
+  A compiler for computer proofs of finite combinatorial claims. A claim is stated as a structured CNF (named
+  variables, clause families with their meanings, declared symmetries); passes rewrite it (symmetry breaking,
+  count re-encodings, core re-solves, certified lemmas, grouped counters, lazily written clause families); every
+  intermediate form is solved by CaDiCaL, trimmed by lrat-trim and accepted only on the verified checker cake_lpr's
+  line "s VERIFIED UNSAT". Every pass records what a reader must trust in addition (levels L0-L4), pipelines are
+  ranked by certificate size against trusted base, and a pass library keeps the measured history of each pass with
+  its known failure modes. Small certificates can be replayed in the Lean 4 kernel. Measured: the odd-level
+  Steinhaus problem at L = 39 (MathOverflow 152722) from 426,222 LRAT hints to 447 with five trusted one-line
+  counting lemmas, and the (5,3,3) cover of the Lean proof of Erdős Problem #609 for four colours from 96,262 hints to
+  67,642 with no new trust. Most certified lemmas did not pay for themselves; re-encodings did. Built by an AI agent
+  pipeline (Claude Code, with passes first proposed by Claude, Codex and Gemini) under the direction of Jon Radoff.
+keywords:
+  - SAT solving
+  - proof certificates
+  - LRAT
+  - proof compression
+  - cake_lpr
+  - CaDiCaL
+  - symmetry breaking
+  - cardinality encodings
+  - CEGAR
+  - Lean 4
+  - formal verification
+  - combinatorics

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# proof-compiler command line (see README.md). Runs the checkout's Python package with $PYTHON (default python3);
+# the lazy-family and automatic-count passes need python-sat in that Python.
+D=$(cd "$(dirname "$0")/.." && pwd)
+PYTHONPATH="$D${PYTHONPATH:+:$PYTHONPATH}" exec "${PYTHON:-python3}" -m proofcompiler "$@"

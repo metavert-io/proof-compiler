@@ -1,0 +1,7 @@
+/runs/
+/tools/
+/local/
+__pycache__/
+*.pyc
+/.lake/
+/.venv/

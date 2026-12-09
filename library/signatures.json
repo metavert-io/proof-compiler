@@ -1,0 +1,134 @@
+[
+ {
+  "id": "SIG-pigeonhole-lemma",
+  "pass": "lemma",
+  "when": "the lemma is a counting (cardinality) statement over one-hot placement variables: resolution pays exponentially (pigeonhole), so the certificate dwarfs any saving",
+  "test": "lemma-kind",
+  "params": {
+   "kinds": [
+    "cardinality-over-onehot"
+   ]
+  },
+  "action": "skip",
+  "source": "compression study on the odd-level Steinhaus problem (MathOverflow 152722), rounds 1-2, 2026-11-30",
+  "evidence": "'at most one new point below (n-1)/(2n)' in the bin encoding: 23,805 hints at n = 11 rising to 24,690,000 at n = 25; aligned counts 472k-692k each; the pair lemma H1 cost 1,116,228 hints in the bin encoding but 187 in the count encoding"
+ },
+ {
+  "id": "SIG-core-of-core",
+  "pass": "core",
+  "when": "the problem is already the core of an earlier proof: a second core re-solve made the proof larger on one cover CNF every time, but smaller on another, so it is measured with a warning, not skipped",
+  "test": "lineage-has",
+  "params": {
+   "pass": "core",
+   "min": 1
+  },
+  "action": "warn",
+  "source": "compression study, Erdős #609 cover probe, 2026-11-30; release benchmark, 2026-12-09",
+  "evidence": "an earlier Erdős #609 cover CNF: core 64,436 hints, core of core 74,521; 68,207; 80,177 (worse each time); the shipped cover CNF: core 75,375 hints, core of core 67,642 (better)"
+ },
+ {
+  "id": "SIG-explicit-counters",
+  "pass": "count",
+  "classes": [
+   "graph-frame"
+  ],
+  "when": "a degree-sum or edge-count re-encoding on a CNF whose counters are already explicit totalizers: the re-encoding adds a second counting route and the proof grows",
+  "test": "has-families",
+  "params": {
+   "families": [
+    "totalizer"
+   ],
+   "models": [
+    "degsum",
+    "freeonly"
+   ]
+  },
+  "action": "skip",
+  "source": "compression study, Erdős #609 cover probe, 2026-11-30",
+  "evidence": "degree-sum counter 140,896 hints (+48%), both counters 125,430 (+32%), against 94,970"
+ },
+ {
+  "id": "SIG-mined-lemma-big-cnf",
+  "pass": "lemma",
+  "when": "mined lemmas on a CNF above 300k clauses: the lemma certificate re-solves the whole formula and has never paid there",
+  "test": "clauses-over",
+  "params": {
+   "max": 300000
+  },
+  "action": "warn",
+  "source": "compression study round 1, 2026-11-30 (6,810 one-step consequences certified at 422,691 hints)",
+  "evidence": "total above 445,000 hints against 426,222 without the lemmas"
+ },
+ {
+  "id": "SIG-lazy-unbroken-count",
+  "pass": "count",
+  "when": "the problem has a large lazy family (written by CEGAR) and no symmetry breaking yet: lowering the result does not converge in minutes, so measure only after a symmetry pass",
+  "test": "lazy-unbroken",
+  "params": {
+   "min_size": 100000
+  },
+  "action": "skip",
+  "source": "proof-compiler build, a lazily encoded graph problem with millions of instances, 2026-11-30",
+  "evidence": "without symmetry breaking the CEGAR loop was still finding models after more than 41,000 rounds and 492,000 instances (888 s); with lex-leader chains for the adjacent vertex transpositions it converged in 413 rounds and 4,956 instances, in under a second"
+ },
+ {
+  "id": "SIG-lazy-unbroken-lazy",
+  "pass": "lazy",
+  "when": "the problem has a large lazy family (written by CEGAR) and no symmetry breaking yet: lowering the result does not converge in minutes, so measure only after a symmetry pass",
+  "test": "lazy-unbroken",
+  "params": {
+   "min_size": 100000
+  },
+  "action": "skip",
+  "source": "proof-compiler build, a lazily encoded graph problem with millions of instances, 2026-11-30",
+  "evidence": "without symmetry breaking the CEGAR loop was still finding models after more than 41,000 rounds and 492,000 instances (888 s); with lex-leader chains for the adjacent vertex transpositions it converged in 413 rounds and 4,956 instances, in under a second"
+ },
+ {
+  "id": "SIG-lazy-unbroken-seeds",
+  "pass": "seeds",
+  "when": "the problem has a large lazy family (written by CEGAR) and no symmetry breaking yet: lowering the result does not converge in minutes, so measure only after a symmetry pass",
+  "test": "lazy-unbroken",
+  "params": {
+   "min_size": 100000
+  },
+  "action": "skip",
+  "source": "proof-compiler build, a lazily encoded graph problem with millions of instances, 2026-11-30",
+  "evidence": "without symmetry breaking the CEGAR loop was still finding models after more than 41,000 rounds and 492,000 instances (888 s); with lex-leader chains for the adjacent vertex transpositions it converged in 413 rounds and 4,956 instances, in under a second"
+ },
+ {
+  "id": "SIG-lazy-unbroken-core",
+  "pass": "core",
+  "when": "the problem has a large lazy family (written by CEGAR) and no symmetry breaking yet: lowering the result does not converge in minutes, so measure only after a symmetry pass",
+  "test": "lazy-unbroken",
+  "params": {
+   "min_size": 100000
+  },
+  "action": "skip",
+  "source": "proof-compiler build, a lazily encoded graph problem with millions of instances, 2026-11-30",
+  "evidence": "without symmetry breaking the CEGAR loop was still finding models after more than 41,000 rounds and 492,000 instances (888 s); with lex-leader chains for the adjacent vertex transpositions it converged in 413 rounds and 4,956 instances, in under a second"
+ },
+ {
+  "id": "SIG-lazy-unbroken-lemma",
+  "pass": "lemma",
+  "when": "the problem has a large lazy family (written by CEGAR) and no symmetry breaking yet: lowering the result does not converge in minutes, so measure only after a symmetry pass",
+  "test": "lazy-unbroken",
+  "params": {
+   "min_size": 100000
+  },
+  "action": "skip",
+  "source": "proof-compiler build, a lazily encoded graph problem with millions of instances, 2026-11-30",
+  "evidence": "without symmetry breaking the CEGAR loop was still finding models after more than 41,000 rounds and 492,000 instances (888 s); with lex-leader chains for the adjacent vertex transpositions it converged in 413 rounds and 4,956 instances, in under a second"
+ },
+ {
+  "id": "SIG-lazy-unbroken-lazysym",
+  "pass": "lazysym",
+  "when": "the problem has a large lazy family (written by CEGAR) and no symmetry breaking yet: lowering the result does not converge in minutes, so measure only after a symmetry pass",
+  "test": "lazy-unbroken",
+  "params": {
+   "min_size": 100000
+  },
+  "action": "skip",
+  "source": "proof-compiler build, a lazily encoded graph problem with millions of instances, 2026-11-30",
+  "evidence": "without symmetry breaking the CEGAR loop was still finding models after more than 41,000 rounds and 492,000 instances (888 s); with lex-leader chains for the adjacent vertex transpositions it converged in 413 rounds and 4,956 instances, in under a second"
+ }
+]

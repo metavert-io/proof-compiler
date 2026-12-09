@@ -1,0 +1,27 @@
+proof-compiler
+https://github.com/metavert-io/proof-compiler
+
+Copyright (c) 2026 Metavert LLC.
+
+Everything in this repository (the Python package and the command line, the Lean file, the C readers, the scripts,
+the examples, the tests and their fixtures, the data, the library files, the CI configuration and the documentation)
+is licensed under the MIT License: see LICENSE.
+
+Third-party software
+--------------------
+No third-party code or text is included. scripts/install-tools.sh downloads and builds three external programs
+into tools/, which is not part of the repository; each keeps its own licence:
+
+    CaDiCaL     https://github.com/arminbiere/cadical      MIT License
+    lrat-trim   https://github.com/arminbiere/lrat-trim    MIT License
+    cake_lpr    https://github.com/tanyongkiam/cake_lpr    CakeML's BSD 3-Clause licence
+
+The optional Python packages (python-sat, networkx, scipy, numpy) and Lean 4 are installed by the user, each under
+its own licence, and are not redistributed here. Authors, versions and roles of all of these are listed in
+THIRD-PARTY.md.
+
+Files with a history elsewhere
+------------------------------
+lean/KernelLrat.lean is the LRAT checker of the Lean proof of Erdős Problem #609 for four colours
+(https://github.com/metavert-io/erdos-609-f4, MIT License, Copyright (c) 2026 Metavert LLC), with its namespace
+renamed and docstrings added. data/erdos609-cover-graphs.txt lists the 32 cover graphs of the same proof.
