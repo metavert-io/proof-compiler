@@ -352,7 +352,7 @@ If you use proof-compiler or its measurements, please cite it (also in [CITATION
 ```
 
 In text: Jon Radoff, *proof-compiler: an optimizing compiler for checkable proofs of finite combinatorial claims*,
-version 1.0.0 (2026), https://github.com/metavert-io/proof-compiler.
+version 1.0.0 (2026), https://doi.org/10.5281/zenodo.25060011, https://github.com/metavert-io/proof-compiler.
 
 ## Licence
 
