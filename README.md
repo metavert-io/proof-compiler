@@ -2,8 +2,7 @@
 
 An optimizing compiler for computer proofs of finite combinatorial claims.
 
-<!-- TODO(release-day): add the Zenodo DOI badge once the DOI exists:
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.NNNNNNNN.svg)](https://doi.org/10.5281/zenodo.NNNNNNNN) -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25060011.svg)](https://doi.org/10.5281/zenodo.25060011)
 [![test](https://github.com/metavert-io/proof-compiler/actions/workflows/test.yml/badge.svg)](https://github.com/metavert-io/proof-compiler/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -340,19 +339,20 @@ proofs Haken (1985) showed to be exponentially long.
 
 If you use proof-compiler or its measurements, please cite it (also in [CITATION.cff](CITATION.cff)):
 
-<!-- TODO(release-day): add publisher = {Zenodo} and doi = {10.5281/zenodo.NNNNNNNN} once the DOI exists. -->
 ```bibtex
 @software{radoff_proof_compiler_2026,
-  author  = {Radoff, Jon},
-  title   = {proof-compiler: an optimizing compiler for checkable proofs of finite combinatorial claims},
-  year    = {2026},
-  version = {1.0.0},
-  url     = {https://github.com/metavert-io/proof-compiler}
+  author    = {Radoff, Jon},
+  title     = {proof-compiler: an optimizing compiler for checkable proofs of finite combinatorial claims},
+  year      = {2026},
+  version   = {1.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25060011},
+  url       = {https://github.com/metavert-io/proof-compiler}
 }
 ```
 
 In text: Jon Radoff, *proof-compiler: an optimizing compiler for checkable proofs of finite combinatorial claims*,
-version 1.0.0 (2026), https://github.com/metavert-io/proof-compiler.
+version 1.0.0 (2026), https://doi.org/10.5281/zenodo.25060011, https://github.com/metavert-io/proof-compiler.
 
 ## Licence
 
